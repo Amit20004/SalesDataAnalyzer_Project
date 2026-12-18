@@ -12,8 +12,11 @@ class ServiceFile{
             await client.query(
                 `CALL  sales_data_ad(
                 $1::VARCHAR,
-                $2::REFCURSOR)`,
-                ['GET_DATA','sales_cursor']
+                $2::VARCHAR,
+                $3::INT,
+                $4::INT,
+                $5::REFCURSOR)`,
+                ['GET_DATA',null,null,null,'sales_cursor']
             );
             const result = await client.query(
                 "FETCH ALL FROM sales_cursor"
@@ -55,8 +58,9 @@ class ServiceFile{
                 $1::VARCHAR,
                 $2::VARCHAR,
                 $3::INT,
-                $4::REFCURSOR)`,
-                ['INSERT_DATA',product,quantity,'sales_cursor']
+                $4::INT,
+                $5::REFCURSOR)`,
+                ['INSERT_DATA',product,quantity,null,'sales_cursor']
             );
             await client.query('COMMIT');
             return {

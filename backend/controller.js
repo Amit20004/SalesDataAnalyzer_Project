@@ -11,7 +11,7 @@ class ControllerFile{
     getDataController  = async(req,res)=>{
        try {
         const data = await this.service.getDataService();
-        return res.status(201).json(data)
+        return res.status(data.statusCode).json(data)
         
        } catch (error) {
         return res.status(500).json(error)
